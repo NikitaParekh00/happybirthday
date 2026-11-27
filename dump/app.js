@@ -119,4 +119,28 @@
 
   scatterDoodles();
   collect().then(render);
+
+  let audio = null;
+  let muted = false;
+  function ensureSong() {
+    if (!cfg.song) return;
+    if (!audio) {
+      audio = new Audio(cfg.song);
+      audio.loop = true;
+      audio.volume = cfg.musicVolume ?? 0.35;
+    }
+    if (muted) return;
+    audio.play().then(() => {
+      document.getElementById("mute-btn").textContent = "🔊";
+    }).catch(() => {});
+  }
+  document.getElementById("mute-btn").addEventListener("click", () => {
+    muted = !muted;
+    document.getElementById("mute-btn").textContent = muted ? "🔇" : "🔊";
+    if (audio) {
+      if (muted) audio.pause();
+      else audio.play().catch(() => {});
+    } else ensureSong();
+  });
+  document.body.addEventListener("pointerdown", ensureSong, { once: true });
 })();

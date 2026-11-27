@@ -21,55 +21,84 @@ body {
   min-height: 100%;
   min-height: 100dvh;
   font-family: var(--font-sans);
-  background:
-    radial-gradient(ellipse at 50% 0%, #5c1c22 0%, #3d1014 55%, #2a0b0e 100%);
+  background: #3d1014;
   color: #f3ead8;
   -webkit-tap-highlight-color: transparent;
 }
 
-body::before {
-  content: "";
+.wash {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.22;
-  background: url("../assets/invite-mood.jpg") center 18% / cover no-repeat;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(61, 16, 20, 0.2) 0%,
+      rgba(61, 16, 20, 0.62) 48%,
+      #3d1014 86%
+    ),
+    radial-gradient(ellipse at 70% 60%, rgba(184, 96, 88, 0.22), transparent 50%),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #3d1014;
 }
 
-body.mood-happy,
-body.mood-happy .scene {
-  background: radial-gradient(ellipse at 50% 0%, #6a3a1c, #3d1014 70%);
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-body.mood-sad,
-body.mood-sad .scene {
-  background: radial-gradient(ellipse at 50% 0%, #4a2030, #2a0b0e 70%);
+.petals span {
+  position: absolute;
+  top: -10%;
+  color: #d4b07a;
+  animation: fall linear infinite;
 }
 
-body.mood-fight,
-body.mood-fight .scene {
-  background: radial-gradient(ellipse at 50% 0%, #6a1828, #3d1014 70%);
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(40deg);
+  }
 }
 
-body.mood-miss,
-body.mood-miss .scene {
-  background: radial-gradient(ellipse at 50% 0%, #5c2438, #3d1014 70%);
+body.mood-happy .wash {
+  background:
+    linear-gradient(180deg, rgba(106, 58, 28, 0.35), rgba(61, 16, 20, 0.7) 70%),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #3d1014;
 }
 
-body.mood-laugh,
-body.mood-laugh .scene {
-  background: radial-gradient(ellipse at 50% 0%, #6a4820, #3d1014 70%);
+body.mood-sad .wash {
+  background:
+    linear-gradient(180deg, rgba(74, 32, 48, 0.4), rgba(42, 11, 14, 0.75) 70%),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #2a0b0e;
 }
 
-body.mood-hug,
-body.mood-hug .scene {
-  background: radial-gradient(ellipse at 50% 0%, #5c2838, #3d1014 70%);
+body.mood-fight .wash {
+  background:
+    linear-gradient(180deg, rgba(106, 24, 40, 0.38), rgba(61, 16, 20, 0.72) 70%),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #3d1014;
 }
 
-body.mood-remember,
-body.mood-remember .scene {
-  background: radial-gradient(ellipse at 50% 0%, #5c3830, #3d1014 70%);
+body.mood-miss .wash,
+body.mood-hug .wash,
+body.mood-remember .wash {
+  background:
+    linear-gradient(180deg, rgba(92, 36, 56, 0.35), rgba(61, 16, 20, 0.72) 70%),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #3d1014;
+}
+
+body.mood-laugh .wash {
+  background:
+    linear-gradient(180deg, rgba(106, 72, 32, 0.38), rgba(61, 16, 20, 0.72) 70%),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #3d1014;
 }
 
 .scene {
@@ -83,8 +112,7 @@ body.mood-remember .scene {
   opacity: 0;
   visibility: hidden;
   overflow-y: auto;
-  background:
-    radial-gradient(ellipse at 50% 0%, #5c1c22 0%, #3d1014 55%, #2a0b0e 100%);
+  background: transparent;
   transition: opacity 0.5s ease, visibility 0.5s;
 }
 
@@ -327,35 +355,7 @@ h1 {
 }
 
 #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #6a3840, #3d1014 65%) !important;
-}
-
-body.mood-happy #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #6a4820, #3d1014 65%) !important;
-}
-
-body.mood-sad #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #4a2438, #2a0b0e 65%) !important;
-}
-
-body.mood-fight #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #6a1828, #3d1014 65%) !important;
-}
-
-body.mood-miss #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #5c2438, #3d1014 65%) !important;
-}
-
-body.mood-laugh #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #6a4820, #3d1014 65%) !important;
-}
-
-body.mood-hug #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #5c2838, #3d1014 65%) !important;
-}
-
-body.mood-remember #letter.lit {
-  background: radial-gradient(ellipse at 50% 0%, #5c3830, #3d1014 65%) !important;
+  background: transparent !important;
 }
 
 .paper {

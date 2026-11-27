@@ -32,14 +32,41 @@ body {
   touch-action: manipulation;
 }
 
-body::before {
-  content: "";
+.wash {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.24;
-  background: url("../assets/invite-mood.jpg") center 18% / cover no-repeat;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(61, 16, 20, 0.2) 0%,
+      rgba(61, 16, 20, 0.62) 48%,
+      #3d1014 86%
+    ),
+    url("../assets/invite-mood.jpg") center 22% / cover no-repeat,
+    #3d1014;
+}
+
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals span {
+  position: absolute;
+  top: -10%;
+  color: #d4b07a;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(40deg);
+  }
 }
 
 #stars {
@@ -269,9 +296,7 @@ body.stars-on #stars {
 }
 
 .dusk {
-  background:
-    radial-gradient(ellipse at 80% 90%, rgba(139, 58, 64, 0.35), transparent 45%),
-    linear-gradient(180deg, #5c1c22 0%, #3d1014 48%, #2a0b0e 100%);
+  background: transparent;
 }
 
 .kicker {

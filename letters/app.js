@@ -4,8 +4,6 @@
   let audio = null;
   let currentKey = null;
   let muted = false;
-  let audioCtx = null;
-  let tuneTimer = null;
 
   const hub = document.getElementById("hub");
   const quiz = document.getElementById("quiz");
@@ -41,84 +39,20 @@
     }
   }
 
-  function stopMusic() {
-    if (audio) {
-      audio.pause();
-      audio.src = "";
-      audio = null;
+  function ensureSong() {
+    if (!cfg.song) return;
+    if (!audio) {
+      audio = new Audio(cfg.song);
+      audio.loop = true;
+      audio.volume = cfg.musicVolume ?? 0.35;
     }
-    if (tuneTimer) {
-      clearInterval(tuneTimer);
-      tuneTimer = null;
-    }
-    if (audioCtx) {
-      audioCtx.close();
-      audioCtx = null;
-    }
-    document.getElementById("mute-btn").textContent = "🔇";
-  }
-
-  function playTune(mood) {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    audioCtx = new AudioCtx();
-    const master = audioCtx.createGain();
-    master.gain.value = muted ? 0 : cfg.musicVolume ?? 0.32;
-    master.connect(audioCtx.destination);
-
-    const songs = {
-      happy: { notes: [523, 659, 784, 1046, 784, 659], gap: 220 },
-      sad: { notes: [349, 392, 440, 392, 330, 294], gap: 420 },
-      fight: { notes: [392, 494, 587, 698, 587, 523, 440], gap: 260 },
-      miss: { notes: [440, 523, 494, 392, 440], gap: 360 },
-      laugh: { notes: [659, 784, 988, 784, 1046, 784], gap: 180 },
-      hug: { notes: [330, 392, 440, 523, 440, 392], gap: 380 },
-      remember: { notes: [392, 440, 494, 523, 494, 440], gap: 340 },
-    };
-    const song = songs[mood] || songs.happy;
-    let i = 0;
-
-    function beep() {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      osc.type = mood === "sad" ? "sine" : "triangle";
-      osc.frequency.value = song.notes[i % song.notes.length];
-      g.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + song.gap / 1000);
-      osc.connect(g);
-      g.connect(master);
-      osc.start();
-      osc.stop(audioCtx.currentTime + song.gap / 1000 + 0.05);
-      i += 1;
-    }
-
-    beep();
-    tuneTimer = setInterval(beep, song.gap);
-    document.getElementById("mute-btn").textContent = muted ? "🔇" : "🔊";
-  }
-
-  function playSong(path, mood) {
-    stopMusic();
-    audio = new Audio(path);
-    audio.loop = true;
-    audio.volume = cfg.musicVolume ?? 0.35;
-    let usedFallback = false;
-    const goTune = () => {
-      if (usedFallback) return;
-      usedFallback = true;
-      audio = null;
-      playTune(mood);
-    };
-    audio.addEventListener("error", goTune, { once: true });
+    if (muted) return;
     audio
       .play()
       .then(() => {
-        document.getElementById("mute-btn").textContent = muted ? "🔇" : "🔊";
-        if (muted) audio.pause();
+        document.getElementById("mute-btn").textContent = "🔊";
       })
-      .catch(goTune);
+      .catch(() => {});
   }
 
   function resetMail() {
@@ -176,7 +110,7 @@
       callBtn.classList.add("hidden");
     }
     show(letterScene);
-    playSong(item.song, key);
+    ensureSong();
     playOpen(key);
   }
 
@@ -223,6 +157,7 @@
     noBtn.style.left = "50%";
     noBtn.style.top = "88px";
     show(quiz);
+    ensureSong();
   }
 
   function fleeNo() {
@@ -247,6 +182,7 @@
 
   document.querySelectorAll("[data-letter]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      ensureSong();
       const key = btn.dataset.letter;
       if (key === "fight") startFight();
       else openLetter(key);
@@ -295,7 +231,12 @@
   });
   letterVideo.addEventListener("play", () => {
     if (audio) audio.pause();
-    if (audioCtx) audioCtx.suspend();
+  });
+  letterVideo.addEventListener("pause", () => {
+    if (!muted) ensureSong();
+  });
+  letterVideo.addEventListener("ended", () => {
+    if (!muted) ensureSong();
   });
   letterVideo.addEventListener("error", () => {
     letterVideo.classList.add("hidden");
@@ -307,10 +248,10 @@
     letterVideo.classList.add("hidden");
     videoPlay.classList.remove("hidden");
     resetMail();
-    stopMusic();
     document.body.className = "";
     currentKey = null;
     show(hub);
+    ensureSong();
   });
 
   document.getElementById("mute-btn").addEventListener("click", () => {
@@ -319,10 +260,8 @@
     if (audio) {
       if (muted) audio.pause();
       else audio.play().catch(() => {});
-    }
-    if (audioCtx) {
-      audioCtx.suspend();
-      if (!muted) audioCtx.resume();
+    } else {
+      ensureSong();
     }
   });
 

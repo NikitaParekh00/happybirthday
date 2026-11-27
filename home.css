@@ -67,6 +67,7 @@ body {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  z-index: 4;
 }
 
 .petals span {
@@ -80,6 +81,20 @@ body {
   to {
     transform: translateY(120vh) rotate(40deg);
   }
+}
+
+.mute-btn {
+  position: fixed;
+  top: calc(0.65rem + var(--safe-top));
+  right: 0.65rem;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f3ead8;
+  cursor: pointer;
 }
 
 .home {

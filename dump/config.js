@@ -1,6 +1,8 @@
 /** Photo dump — you and Harshita */
 
 window.DUMP_CONFIG = {
+  song: "../song.mpeg",
+  musicVolume: 0.35,
   title: "Memories that feel like home.",
   from: "Nikita",
   kicker: "PHOTO ARCHIVE",

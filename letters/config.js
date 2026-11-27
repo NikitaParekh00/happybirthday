@@ -1,17 +1,16 @@
-/** Open-when letters — drop your songs in letters/songs/ */
+/** Open-when letters */
 window.LETTERS_CONFIG = {
   recipientName: "Harshita",
   senderName: "Nikita",
   partnerName: "Ansh",
   phoneNumber: "7666751598",
   musicVolume: 0.38,
-  fallbackSong: "../song.mpeg",
+  song: "../song.mpeg",
 
   letters: {
     remember: {
       title: "One thing I need you to remember",
       kicker: "come back here whenever you forget",
-      song: "songs/remember.mp3",
       heading: "One thing I need you to remember",
       call: true,
       sign: "Love,\nNikita ❤️",
@@ -33,7 +32,6 @@ You are never too much, never a burden and never alone.`,
     happy: {
       title: "Open when you're happy",
       kicker: "for the days you can't stop smiling",
-      song: "songs/happy.mp3",
       heading: "Mera golu, khush hai?",
       body: `Good. Ab akele akele khush kyu ho rahi hai? Mujhe bhi khush kar.
 
@@ -49,7 +47,6 @@ Now go be extra. And take me with you.`,
     sad: {
       title: "Open when you're sad",
       kicker: "for the days that sit heavy",
-      song: "songs/sad.mp3",
       heading: "Don't be sad alone.",
       video: "../video.mp4",
       videoNote: "If you are still sad, play this.",
@@ -65,7 +62,6 @@ If you are still sad after that — I'm a call away. And if you need my face, no
     fight: {
       title: "Open when you've fought with Ansh",
       kicker: "read this before you disappear into your head",
-      song: "songs/fight.mp3",
       question: "Do you love Ansh?",
       yesLabel: "Yes. Obviously.",
       noLabel: "No",
@@ -84,7 +80,6 @@ Then come tell me everything. I'll take your side and still make you laugh. That
     miss: {
       title: "When you miss us",
       kicker: "for the ache of not being in the same room",
-      song: "songs/miss.mp3",
       heading: "I miss you too. Right now.",
       call: true,
       body: `If you opened this, it means the distance got loud.
@@ -99,7 +94,6 @@ I am missing you back. That is the whole letter.`,
     laugh: {
       title: "When you need a laugh",
       kicker: "for when your face forgot how",
-      song: "songs/laugh.mp3",
       heading: "Okay. Emergency comedy.",
       video: "../video.mp4",
       videoNote: "Play this. No questions.",
@@ -115,7 +109,6 @@ Now press play. I made this for exactly this kind of day.`,
     hug: {
       title: "When you need a hug",
       kicker: "for when words are too far away",
-      song: "songs/hug.mp3",
       heading: "Come here.",
       call: true,
       body: `This letter is a hug. Not a neat one. The long, slightly crushing kind where I don't let go first.
