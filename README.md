@@ -1,14 +1,11 @@
-# Birthday surprise for Harshita
+# For Harshita
 
-Simple **OurMoments-style** flow (like the reference video):
+One site. Three doors. From her best friend.
 
-1. Tap to begin (soft flowers)
-2. Pull & release bow → heart
-3. Unwrap surprise
-4. Loading → birthday cake → make a wish
-5. Pop balloons
-6. Memory lane (swipe polaroids)
-7. Envelope → letter → finale
+1. Home — **Birthday**, **Marriage**, or **Letters**
+2. Birthday — cake, balloons, memories, letter
+3. Marriage — HA wax seal, silk bow, vows, the day
+4. Letters — open when you’re happy, sad, or you’ve fought with Ansh
 
 ## Run locally
 
@@ -17,11 +14,19 @@ cd /Users/nikki/Documents/harshita
 python3 -m http.server 8080
 ```
 
-Open **http://localhost:8080** on your phone.
+Open **http://localhost:8080**
 
 ## Personalize
 
-Edit **`config.js`**: names, `reasons`, `memories` (your photo paths), `letter`, and `backgroundMusic` (`song.mpeg`).
+- Birthday: `birthday/config.js`
+- Marriage: `marriage/config.js`
+- Letters: `letters/config.js`
 
-Put photos in **`photos/`** and set `memories[].src` to e.g. `"photos/1.jpg"`.
-# happybirthday
+Put a different track in each of:
+
+- `letters/songs/happy.mp3`
+- `letters/songs/sad.mp3`
+- `letters/songs/fight.mp3`
+
+Until those files exist, each letter plays its own little tune so they still sound different.
+Put photos in `photos/` and point `memories[].src` to e.g. `"../photos/1.jpg"`.

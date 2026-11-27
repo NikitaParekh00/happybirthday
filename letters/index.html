@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Open when… — for Harshita</title>
+    <meta name="theme-color" content="#3d1014" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=wine" />
+  </head>
+  <body>
+    <div id="confetti-layer" aria-hidden="true"></div>
+    <a class="home-link" href="../index.html">occasions</a>
+    <button type="button" class="mute-btn" id="mute-btn" aria-label="Toggle music">🔇</button>
+
+    <section class="scene active" id="hub">
+      <p class="from">from Nikita</p>
+      <h1>Open when…</h1>
+      <p class="lead">Pick the mood you’re in. No pressure, no order — just us.</p>
+      <div class="envelopes">
+        <button type="button" class="env-card remember" data-letter="remember">
+          <span class="stamp">🤍</span>
+          <span class="env-kicker">come back here</span>
+          <span class="env-title">you need to remember</span>
+        </button>
+        <button type="button" class="env-card happy" data-letter="happy">
+          <span class="stamp">☀️</span>
+          <span class="env-kicker">for the good days</span>
+          <span class="env-title">you’re happy</span>
+        </button>
+        <button type="button" class="env-card sad" data-letter="sad">
+          <span class="stamp">🌧️</span>
+          <span class="env-kicker">for the heavy days</span>
+          <span class="env-title">you’re sad</span>
+        </button>
+        <button type="button" class="env-card fight" data-letter="fight">
+          <span class="stamp">💌</span>
+          <span class="env-kicker">for the messy days</span>
+          <span class="env-title">you’ve fought with Ansh</span>
+        </button>
+        <button type="button" class="env-card miss" data-letter="miss">
+          <span class="stamp">🥹</span>
+          <span class="env-kicker">for the quiet ache</span>
+          <span class="env-title">you miss us</span>
+        </button>
+        <button type="button" class="env-card laugh" data-letter="laugh">
+          <span class="stamp">😂</span>
+          <span class="env-kicker">for when your face forgot how</span>
+          <span class="env-title">you need a laugh</span>
+        </button>
+        <button type="button" class="env-card hug" data-letter="hug">
+          <span class="stamp">🫶</span>
+          <span class="env-kicker">for when words are too far</span>
+          <span class="env-title">you need a hug</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="scene" id="quiz">
+      <div class="quiz-card">
+        <p class="from">one question first</p>
+        <h2 id="quiz-q">Do you love Ansh?</h2>
+        <div class="quiz-stage" id="quiz-stage">
+          <button type="button" class="btn-yes" id="btn-yes">Yes. Obviously.</button>
+          <button type="button" class="btn-no" id="btn-no">No</button>
+        </div>
+        <p class="quiz-hint">Take your time. The other button is… shy.</p>
+      </div>
+    </section>
+
+    <section class="scene" id="letter">
+      <div class="open-stage" id="open-stage">
+        <div class="mail" id="mail">
+          <div class="mail-lid" id="mail-lid">
+            <div class="mail-lid-face"></div>
+          </div>
+          <div class="mail-sheet" id="mail-sheet"></div>
+          <div class="mail-face">
+            <span class="mail-to">For Harshita</span>
+            <span class="mail-when" id="mail-when"></span>
+          </div>
+        </div>
+      </div>
+
+      <article class="paper" id="paper">
+        <p class="paper-kicker" id="paper-kicker"></p>
+        <h2 class="paper-head" id="paper-head"></h2>
+        <div class="paper-body" id="paper-body"></div>
+        <div class="video-wrap hidden" id="video-wrap">
+          <p class="video-note" id="video-note"></p>
+          <button type="button" class="video-play" id="video-play">Play</button>
+          <video class="letter-video hidden" id="letter-video" controls playsinline preload="none"></video>
+        </div>
+        <p class="paper-sign" id="paper-sign"></p>
+        <p class="ps" id="ps"></p>
+        <a class="call-btn hidden" id="call-btn" href="tel:+917666751598">Call Nikita</a>
+      </article>
+      <button type="button" class="btn-back" id="btn-back">another envelope</button>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <script src="config.js?v=happy"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

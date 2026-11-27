@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Memories that feel like home</title>
+    <meta name="theme-color" content="#161616" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@400;700&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=chalk" />
+  </head>
+  <body>
+    <a class="home-link" href="../index.html">occasions</a>
+    <div class="doodles" id="doodles" aria-hidden="true"></div>
+
+    <header class="top">
+      <p class="from" id="from">PHOTO ARCHIVE</p>
+      <h1 id="title">Memories that feel like home.</h1>
+      <p class="tape" id="tape">Four memories. Zero normal behaviour. ♡</p>
+      <p class="lead" id="note"></p>
+    </header>
+
+    <div class="wall" id="wall"></div>
+    <p class="empty hidden" id="empty">
+      Put photos in the <code>photos</code> folder, then refresh.
+    </p>
+    <p class="book-foot" id="footer">THE BESTIE BOOKLET</p>
+
+    <div class="lightbox hidden" id="lightbox">
+      <img id="lightbox-img" alt="" />
+      <p id="lightbox-cap"></p>
+      <button type="button" class="close" id="lightbox-close">close</button>
+    </div>
+    <script src="../photos/list.js?v=2"></script>
+    <script src="config.js?v=chalk"></script>
+    <script src="app.js?v=chalk"></script>
+  </body>
+</html>

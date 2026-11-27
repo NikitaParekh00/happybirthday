@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>For Harshita — she's getting married</title>
+    <meta name="description" content="A wedding blessing from her best friend." />
+    <meta name="theme-color" content="#3d1014" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=wine" />
+  </head>
+  <body>
+    <div id="stars" aria-hidden="true"></div>
+    <div id="confetti-layer" aria-hidden="true"></div>
+
+    <section class="scene active pearl" data-scene="seal" id="scene-seal">
+      <button type="button" class="wax" id="wax-seal" aria-label="Open the invitation">
+        <img
+          class="wax-logo"
+          src="../assets/ha-seal.jpg"
+          alt="HA wax seal — Sealed Forever"
+        />
+      </button>
+      <p class="hint">Tap the seal. I sealed this for you.</p>
+    </section>
+
+    <section class="scene silk" data-scene="ribbon" id="scene-ribbon">
+      <h1 class="silk-title">a little something, <em>for your forever</em></h1>
+      <div class="silk-card">
+        <div class="emboss" aria-hidden="true"></div>
+        <button type="button" class="silk-bow" id="silk-bow" aria-label="Untie the bow">
+          <span class="loop left"></span>
+          <span class="loop right"></span>
+          <span class="knot"></span>
+          <span class="tail left"></span>
+          <span class="tail right"></span>
+        </button>
+      </div>
+      <p class="hint dark" id="bow-hint">Untie it. Like every secret we ever shared.</p>
+    </section>
+
+    <section class="scene dusk" data-scene="names">
+      <p class="kicker">from her best friend</p>
+      <p class="soft">She's getting married.</p>
+      <h2 class="names">
+        <span id="bride-name">Harshita</span>
+        <em>&amp;</em>
+        <span id="partner-name">your person</span>
+      </h2>
+      <p class="venue" id="date-venue"></p>
+      <button type="button" class="btn-gold" id="btn-begin">I'm here. Keep going</button>
+    </section>
+
+    <section class="scene dusk" data-scene="loading">
+      <p class="serif-line">First, a promise</p>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="loading-text" id="loading-text">Folding the letter…</p>
+    </section>
+
+    <section class="scene dusk scene--scroll" data-scene="vows">
+      <h2 class="scene-title">Five things I need you to hear</h2>
+      <p class="sub" id="vow-sub">Tap each one. I wrote them for the girl I knew first.</p>
+      <div class="vow-row" id="vow-row"></div>
+      <div class="reason-list" id="vow-list"></div>
+      <button type="button" class="btn-gold hidden" id="btn-after-vows">Keep going</button>
+    </section>
+
+    <section class="scene dusk" data-scene="memories">
+      <h2 class="scene-title">Before the aisle</h2>
+      <p class="sub">us, in the years that made this possible</p>
+      <div class="polaroid-track-wrap">
+        <div class="clothesline" aria-hidden="true"></div>
+        <div class="polaroid-track" id="polaroid-track"></div>
+      </div>
+      <div class="dots" id="memory-dots"></div>
+      <button type="button" class="btn-gold" id="btn-after-memories">Keep going</button>
+    </section>
+
+    <section class="scene dusk" data-scene="envelope">
+      <h2 class="scene-title" id="letter-heading">One last thing…</h2>
+      <p class="sub" id="letter-sub"></p>
+      <button type="button" class="envelope-btn" id="btn-envelope" aria-label="Open letter">
+        <div class="envelope">
+          <div class="env-back"></div>
+          <div class="env-letter">💌</div>
+          <div class="env-flap"></div>
+        </div>
+      </button>
+      <p class="tap-letter">Tap to open your letter</p>
+    </section>
+
+    <section class="scene dusk scene--scroll" data-scene="letter">
+      <div class="paper">
+        <p class="paper-dear" id="paper-dear">Dear Harshita,</p>
+        <p class="paper-head">On your wedding</p>
+        <div class="paper-body" id="paper-body"></div>
+        <p class="paper-sign" id="paper-sign"></p>
+      </div>
+      <button type="button" class="btn-gold" id="btn-after-letter">The day itself</button>
+    </section>
+
+    <section class="scene dusk scene--scroll" data-scene="day">
+      <h2 class="scene-title">The Day</h2>
+      <p class="sub" id="day-sub"></p>
+      <ol class="timeline" id="timeline"></ol>
+      <p class="dress" id="dress-note"></p>
+      <a class="maps hidden" id="maps-link" target="_blank" rel="noopener">How to find us</a>
+      <button type="button" class="btn-gold" id="btn-finish">One more thing</button>
+    </section>
+
+    <section class="scene dusk finale" data-scene="finale">
+      <p class="kicker">I'll be right there</p>
+      <h2 class="finale-name" id="finale-name">Harshita</h2>
+      <p class="finale-heart">walk slowly. I've got you.</p>
+      <a class="maps" href="../letters/index.html">letters for the days after →</a>
+    </section>
+
+    <a class="home-link" href="../index.html">occasions</a>
+    <button type="button" class="mute-btn" id="mute-btn" hidden aria-label="Toggle music">🔇</button>
+
+    <script src="../photos/list.js?v=2"></script>
+    <script src="config.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+  </body>
+</html>

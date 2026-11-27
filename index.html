@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>For Harshita</title>
+    <meta name="description" content="A birthday surprise and a wedding blessing — from her best friend." />
+    <meta name="theme-color" content="#3d1014" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="home.css?v=wine" />
+  </head>
+  <body>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <main class="home">
+      <p class="from">from her best friend</p>
+      <h1>For <em>Harshita</em></h1>
+      <p class="lead">Little worlds I made for you.<br />Pick the one you want to open.</p>
+
+      <div class="occasions">
+        <a class="card birthday" href="birthday/index.html">
+          <span class="card-glow"></span>
+          <span class="card-icon">🎂</span>
+          <span class="card-kicker">A surprise</span>
+          <span class="card-title">Birthday</span>
+          <span class="card-copy">Cake, balloons, and a letter only we would understand.</span>
+          <span class="card-go">Open it →</span>
+        </a>
+
+        <a class="card marriage" href="marriage/index.html">
+          <span class="card-glow pearl"></span>
+          <img class="seal" src="assets/ha-seal.jpg" alt="" />
+          <span class="card-kicker">An invitation</span>
+          <span class="card-title">Marriage</span>
+          <span class="card-copy">The girl who knew you first, walking you to the aisle.</span>
+          <span class="card-go">Open it →</span>
+        </a>
+
+        <a class="card letters" href="letters/index.html">
+          <span class="card-glow"></span>
+          <span class="card-icon">✉️</span>
+          <span class="card-kicker">Open when…</span>
+          <span class="card-title">Letters</span>
+          <span class="card-copy">Happy, sad, a fight, missing us, a laugh, a hug.</span>
+          <span class="card-go">Open it →</span>
+        </a>
+
+        <a class="card remember" href="letters/index.html?letter=remember">
+          <span class="card-glow pearl"></span>
+          <span class="card-icon">🤍</span>
+          <span class="card-kicker">if you forget</span>
+          <span class="card-title">Remember</span>
+          <span class="card-copy">You can be a wife and still be you. Come back here. Always.</span>
+          <span class="card-go">Open it →</span>
+        </a>
+
+        <a class="card dump" href="dump/index.html">
+          <span class="card-glow"></span>
+          <span class="card-icon">📸</span>
+          <span class="card-kicker">us</span>
+          <span class="card-title">Photo dump</span>
+          <span class="card-copy">Her and me. No order. Just the pictures.</span>
+          <span class="card-go">Open it →</span>
+        </a>
+      </div>
+    </main>
+
+    <script>
+      const layer = document.getElementById("petals");
+      const marks = ["✿", "❀", "♡", "·"];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("span");
+        el.textContent = marks[i % marks.length];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.animationDuration = 9 + Math.random() * 10 + "s";
+        el.style.animationDelay = -Math.random() * 12 + "s";
+        el.style.fontSize = 0.7 + Math.random() * 1.1 + "rem";
+        el.style.opacity = 0.25 + Math.random() * 0.35;
+        layer.appendChild(el);
+      }
+    </script>
+  </body>
+</html>
